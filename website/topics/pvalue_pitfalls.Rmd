@@ -53,7 +53,7 @@ You have to look at the data. Ideally, you predecide that you will look at the d
 
 The standard theory. Common interview question.
 
-- **Type I error**: rejecting the null hypothesis even though it is not false. If your threshold is 5%, then 5% of the time when you reject (given $H_0$ is actually true) you'll commit a Type I error.
+- **Type I error**: rejecting the null hypothesis even though it is not false. If your threshold is 5%, then, given that $H_0$ is actually true, you'll commit a Type I error 5% of the time.
 - **Type II error**: not rejecting the null hypothesis even though it is false. The probability that this happens depends on the sample size. With a very large sample size, p-values are basically automatically small, so you reject every time.
 
 ### Gelman: "I've never made a Type I or Type II error"
@@ -83,7 +83,7 @@ The claim here is to reframe "Type I / Type II" — those errors aren't actually
 
 This is the title of a famous (and now even more famous, for unrelated reasons) paper by John Ioannidis. The argument:
 
-In an ideal world, if you only publish results with $p < 0.05$, 5% of all studies are incorrect. That is what 5% means.
+In an ideal world, *if the null hypothesis is true*, 5% of studies will incorrectly reject it. That is what 5% means. It is a conditional probability: $P(p < 0.05 \mid H_0 \text{ true}) = 5\%$. It is not the fraction of published findings that are incorrect. That is the **false discovery rate**, which conditions the other way: $P(H_0 \text{ true} \mid p < 0.05)$.
 
 Two things complicate it:
 

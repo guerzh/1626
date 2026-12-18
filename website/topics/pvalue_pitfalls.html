@@ -86,7 +86,7 @@
 <h3 id="type-i-and-type-ii">Type I and Type II</h3>
 <p>The standard theory. Common interview question.</p>
 <ul>
-<li><strong>Type I error</strong>: rejecting the null hypothesis even though it is not false. If your threshold is 5%, then 5% of the time when you reject (given <span class="math inline">\(H_0\)</span> is actually true) you’ll commit a Type I error.</li>
+<li><strong>Type I error</strong>: rejecting the null hypothesis even though it is not false. If your threshold is 5%, then, given that <span class="math inline">\(H_0\)</span> is actually true, you’ll commit a Type I error 5% of the time.</li>
 <li><strong>Type II error</strong>: not rejecting the null hypothesis even though it is false. The probability that this happens depends on the sample size. With a very large sample size, p-values are basically automatically small, so you reject every time.</li>
 </ul>
 <h3 id="gelman-ive-never-made-a-type-i-or-type-ii-error">Gelman: “I’ve never made a Type I or Type II error”</h3>
@@ -105,7 +105,7 @@
 <p>The claim here is to reframe “Type I / Type II” — those errors aren’t actually things if you think about them rigorously. But Type S and Type M errors are big and real. Most non-replicating social-science studies are Type M errors: maybe the effect direction is right, but the estimate of how important it is, is completely off.</p>
 <h2 id="why-most-published-findings-might-be-false">Why most published findings might be false</h2>
 <p>This is the title of a famous (and now even more famous, for unrelated reasons) paper by John Ioannidis. The argument:</p>
-<p>In an ideal world, if you only publish results with <span class="math inline">\(p &lt; 0.05\)</span>, 5% of all studies are incorrect. That is what 5% means.</p>
+<p>In an ideal world, <em>if the null hypothesis is true</em>, 5% of studies will incorrectly reject it. That is what 5% means. It is a conditional probability: <span class="math inline">\(P(p &lt; 0.05 \mid H_0 \text{ true}) = 5\%\)</span>. It is not the fraction of published findings that are incorrect. That is the <strong>false discovery rate</strong>, which conditions the other way: <span class="math inline">\(P(H_0 \text{ true} \mid p &lt; 0.05)\)</span>.</p>
 <p>Two things complicate it:</p>
 <h3 id="publication-bias-file-drawer-effect">Publication bias / file-drawer effect</h3>
 <p>If you only try to publish studies with small p-values and just don’t report studies where you didn’t get small p-values, it is like rolling a die and only telling your friends when you got 12. If you rolled an 11, you don’t tell anyone and try again. So it might look like you get 12 every time. The metaphor is “you put the unpublished papers that nobody’s going to accept because <span class="math inline">\(p\)</span> is too large in the desk drawer.”</p>
