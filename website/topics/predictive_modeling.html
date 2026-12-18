@@ -208,10 +208,10 @@
 <p>The output gives you the intercept (Africa, the dropped category) plus one coefficient per other continent. For the Americas, the prediction is <code>intercept + (Americas coefficient)</code>, etc.</p>
 <p>Why is Africa left out? Just alphabetical — it is kind of arbitrary, and the math works out the same way no matter which one is dropped.</p>
 <p>A silly thing: this example averages across all years, which makes no sense. Let’s filter:</p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true"></a><span class="kw">lm</span>(lifeExp <span class="op">~</span><span class="st"> </span>continent, <span class="dt">data =</span> gapminder <span class="op">|</span><span class="er">&gt;</span><span class="st"> </span><span class="kw">filter</span>(year <span class="op">==</span><span class="st"> </span><span class="dv">2007</span>))</span></code></pre></div>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true"></a><span class="kw">lm</span>(lifeExp <span class="op">~</span><span class="st"> </span>continent, <span class="dt">data =</span> gapminder <span class="op">%&gt;%</span><span class="st"> </span><span class="kw">filter</span>(year <span class="op">==</span><span class="st"> </span><span class="dv">2007</span>))</span></code></pre></div>
 <pre><code>## 
 ## Call:
-## lm(formula = lifeExp ~ continent, data = filter(gapminder, year == 
+## lm(formula = lifeExp ~ continent, data = gapminder %&gt;% filter(year == 
 ##     2007))
 ## 
 ## Coefficients:
@@ -221,8 +221,8 @@
 ##             25.91</code></pre>
 <p>Now we are predicting life expectancy for each continent in 2007. The intercept is the average across African countries; the other coefficients are the offsets.</p>
 <p>As it happens, you can prove that with a categorical-only model and squared loss, the MLE prediction for each category is <strong>the average within the category</strong>:</p>
-<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true"></a>gapminder <span class="op">|</span><span class="er">&gt;</span><span class="st"> </span><span class="kw">filter</span>(year <span class="op">==</span><span class="st"> </span><span class="dv">2007</span>) <span class="op">|</span><span class="er">&gt;</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true"></a><span class="st">  </span><span class="kw">group_by</span>(continent) <span class="op">|</span><span class="er">&gt;</span></span>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true"></a>gapminder <span class="op">%&gt;%</span><span class="st"> </span><span class="kw">filter</span>(year <span class="op">==</span><span class="st"> </span><span class="dv">2007</span>) <span class="op">%&gt;%</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true"></a><span class="st">  </span><span class="kw">group_by</span>(continent) <span class="op">%&gt;%</span></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true"></a><span class="st">  </span><span class="kw">summarize</span>(<span class="dt">mean_lifeExp =</span> <span class="kw">mean</span>(lifeExp))</span></code></pre></div>
 <pre><code>## # A tibble: 5 × 2
 ##   continent mean_lifeExp
@@ -239,7 +239,7 @@
 <p>and run the prediction with a categorical variable, you can prove that the per-category prediction is <strong>the median</strong> rather than the mean. So your choice of cost function does change the answer.</p>
 <h2 id="working-with-lm-and-predict-in-r">Working with <code>lm</code> and <code>predict</code> in R</h2>
 <p>Let’s run a regression on a transformed <code>gapminder</code> subset and use <code>predict</code> to get predictions.</p>
-<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true"></a>gap_<span class="dv">1982</span> &lt;-<span class="st"> </span>gapminder <span class="op">|</span><span class="er">&gt;</span><span class="st"> </span><span class="kw">filter</span>(year <span class="op">==</span><span class="st"> </span><span class="dv">1982</span>)</span>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true"></a>gap_<span class="dv">1982</span> &lt;-<span class="st"> </span>gapminder <span class="op">%&gt;%</span><span class="st"> </span><span class="kw">filter</span>(year <span class="op">==</span><span class="st"> </span><span class="dv">1982</span>)</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true"></a></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true"></a><span class="kw">ggplot</span>(gap_<span class="dv">1982</span>, <span class="kw">aes</span>(<span class="dt">x =</span> gdpPercap, <span class="dt">y =</span> lifeExp)) <span class="op">+</span></span>
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true"></a><span class="st">  </span><span class="kw">geom_point</span>() <span class="op">+</span></span>
@@ -272,7 +272,7 @@
 <div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true"></a><span class="kw">head</span>(<span class="kw">exp</span>(preds))</span></code></pre></div>
 <pre><code>##        1        2        3        4        5        6 
 ## 50.62119 59.76585 63.34079 57.71833 67.04252 73.92819</code></pre>
-<p>Row 1 was Afghanistan in 1982. The model predicts about 50.6, but the actual <code>lifeExp</code> in 1982 in Afghanistan was lower — there was a war. That kind of explains the under-prediction: the model says “this country has GDP per capita <span class="math inline">\(X\)</span>, so I predict <span class="math inline">\(Y\)</span> life expectancy”, but during war, GDP per capita can actually be higher (because the economy is busy producing weapons and soldier salaries) while life expectancy goes down. So the model misses the cause.</p>
+<p>Row 1 was Afghanistan in 1982. The model predicts about 50.6, but the actual <code>lifeExp</code> in 1982 in Afghanistan was lower — there was a war. That kind of explains the over-prediction: the model says “this country has GDP per capita <span class="math inline">\(X\)</span>, so I predict <span class="math inline">\(Y\)</span> life expectancy”, but during war, GDP per capita can actually be higher (because the economy is busy producing weapons and soldier salaries) while life expectancy goes down. So the model misses the cause.</p>
 <h3 id="prediction-for-a-new-observation">Prediction for a new observation</h3>
 <p>You can create a new one-row data frame to score:</p>
 <div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true"></a>new_country &lt;-<span class="st"> </span><span class="kw">data.frame</span>(<span class="dt">gdpPercap =</span> <span class="dv">10000</span>)</span>
@@ -296,7 +296,7 @@
 <div class="sourceCode" id="cb22"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true"></a><span class="kw">sse</span>(model2, gapminder)</span></code></pre></div>
 <pre><code>## [1] 29.51551</code></pre>
 <p><code>model2</code> has the smaller sum of squared errors. The more data you put in, the better the predictions get — so a smaller SSE.</p>
-<p>You could read it off the coefficients: the year coefficient looks tiny, but years are 1950–2007 so the term <code>coef * year</code> is actually a meaningful number. For a country with $10000 in 1950 vs in 1990 the difference in predicted <code>log(lifeExp)</code> is non-trivial. On average, a country with the same GDP per capita gained about 2 years of life expectancy between 1950 and 1990 (in the model).</p>
+<p>You could read it off the coefficients: the year coefficient looks tiny, but years are 1950–2007 so the term <code>coef * year</code> is actually a meaningful number. For a country with $10000 in 1950 vs in 1990 the difference in predicted <code>log(lifeExp)</code> is non-trivial. At that GDP per capita, the predicted life expectancy goes from about 60 in 1950 to about 69 in 1990: a gain of about 9 years (in the model).</p>
 </div>
 </body>
 </html>

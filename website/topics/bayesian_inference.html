@@ -202,7 +202,7 @@
 <img src="figure-bayesian_inference/unnamed-chunk-4-1.png" alt="" /><figcaption>plot of chunk unnamed-chunk-4</figcaption>
 </figure>
 <p>The blue dashed line is the MLE (sample mean). The red dashed line is the MAP — and you’ll see it is pulled toward 0.5 by the prior.</p>
-<p>What we get is: the posterior is maximized around 50% (because the prior pulls it that way), and then it “kind of gets broken” on the sides where the likelihood disagrees more strongly. The mean of <code>y</code> is around 0.41 and the MAP is pulled a little toward 0.50 — exactly because of the prior we chose.</p>
+<p>What we get is: the mean of <code>y</code> (the MLE) is 0.38, and the posterior is maximized at about 0.40. The MAP is pulled a little toward 0.50 — exactly because of the prior we chose.</p>
 <h2 id="bayesian-inference-for-the-difference-of-means-finches">Bayesian inference for the difference of means (finches)</h2>
 <p>Now let’s do the same kind of thing but for the <strong>difference between two population means</strong>, using Darwin’s finches. The frequentist treatment of this problem (p-values, hypothesis tests) is in another topic; here we treat it Bayesian-style.</p>
 <p>Let <span class="math inline">\(\mu_1\)</span> be the mean beak depth in 1976, <span class="math inline">\(\mu_2\)</span> the mean in 1978, <span class="math inline">\(D = \mu_2 - \mu_1\)</span> the difference.</p>

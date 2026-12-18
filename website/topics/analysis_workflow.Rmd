@@ -52,7 +52,8 @@ The **Pygmalion effect**: if you tell a teacher their students are special, do t
 students actually do better? The experiment: within each of 10 army **companies**,
 one **platoon** was randomly given the "Pygmalion" treatment (the commander was
 told those soldiers had scored exceptionally), the others were controls; later,
-everyone took a skills test.
+everyone took a skills test. Each row of the data is one platoon, and the score is
+the platoon's **average**.
 
 ```{r pyg-data}
 library(Sleuth3)   # case1302 = the Pygmalion data
@@ -67,7 +68,7 @@ mean(d$Score[d$Treat == "Pygmalion"]) - mean(d$Score[d$Treat == "Control"])
 ```
 
 About **+7 points**. This is the difference-of-means test from [hypothesis
-testing](hypothesis_testing.html) — but it treats every soldier as independent and
+testing](hypothesis_testing.html) — but it treats every platoon as independent and
 ignores that they're grouped in companies, which may differ systematically. That's
 exactly what makes this a textbook example, and it's the first thing to flag if an
 LLM proposes it.
@@ -86,9 +87,10 @@ as.data.frame(VarCorr(m))[, c("grp", "sdcor")]
 ```
 
 The treatment effect is **7.12**. Is that a lot? The raw number means nothing until
-you compare it to the noise — the **residual SD, 6.55** (how much two soldiers in
-the *same* company, same treatment, differ). The Pygmalion effect is about **one
-within-group standard deviation** — genuinely large.
+you compare it to the noise — the **residual SD, 6.55** (roughly, how much the
+averages of platoons in the *same* company, same treatment, vary). The Pygmalion effect
+is about **one within-company standard deviation** — genuinely large. (That is an SD of
+platoon *averages*; individual soldiers vary more than that.)
 
 **Model checking.** We fit coefficients, but haven't asked whether the data looks
 like the model. The model claims (a) company offsets are Normal — *falsified* by a
@@ -119,8 +121,8 @@ company's points an order of magnitude more spread than the rest.)
 A subtler use of the workflow: stress-testing someone else's claim. A prominent
 PNAS study on **active learning** reports (on standardized scores) that active
 classrooms *lower* the *feeling* of learning by ~0.56 SD but *raise* test
-performance by ~0.46 SD. (For scale: the Pygmalion effect was ~1 SD, so this is
-about half as big.)
+performance by ~0.46 SD. (The Pygmalion effect was ~1 SD, but that was an SD of
+platoon averages, so the two numbers are not directly comparable.)
 
 One worry: **test performance is measured by a single test.** The model treats the
 test as fixed — the only thing that can change a prediction is switching active
@@ -266,7 +268,7 @@ The LLM makes the mechanics fast. It does not make the judgment for you.
   family → iterate).
 - Use an LLM as a fast **consultant**, but **verify**: it skips model checking,
   invents parameters, and does math in its head unless stopped.
-- **Pygmalion**: a real effect (~1 SD), but only once you model the company
+- **Pygmalion**: a real effect (~1 SD of platoon averages), but only once you model the company
   structure with a [random effect](hierarchical_models.html) instead of a naive
   difference of means.
 - **Auditing by simulation**: adding a random effect for the *test itself* widens

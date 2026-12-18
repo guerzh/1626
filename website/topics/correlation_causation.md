@@ -51,10 +51,10 @@ There might be a causal chain, but it is very indirect. For example: GDP per cap
 Sometimes correlation is just a coincidence. The classic meme example:
 
 ```
-Pirates vs Global average temperature: positively related.
+Pirates vs Global average temperature: negatively related.
 ```
 
-The number of pirates has decreased over the centuries; global temperatures have increased. Plot one against the other and you get a positive correlation. Arguably a coincidence.
+The number of pirates has decreased over the centuries; global temperatures have increased. Plot one against the other and you get a strong negative correlation: fewer pirates, higher temperatures. Arguably a coincidence.
 
 Or it might be a **Type I error**: with a 5% threshold, you reject inappropriately 5% of the time. If you tested 20 random pairs of variables, on average you'd find one "correlation" that is just luck.
 
@@ -150,8 +150,8 @@ They look completely different.
 
 - **Set 1.** A genuine linear-ish trend with noise. You actually want to run a linear regression.
 - **Set 2.** A clear upward trend, but it is a parabola, not a line. You measured the parabola on a part where it looks linear.
-- **Set 3.** A weak upward trend that is mostly driven by one outlier. R² is way overestimated by the outlier.
-- **Set 4.** $y$ is essentially constant, except for one outlier with a different $x$. There is no actual linear relationship at all.
+- **Set 3.** An almost perfect line, except for one outlier. The outlier drags $r$ *down*, from about 1.00 to 0.82, and tilts the fitted line away from the rest of the points.
+- **Set 4.** $x$ is constant, except for one outlier with a different $x$. The slope of the line is determined entirely by that one point; the rest of the data says nothing about a linear relationship.
 
 A large correlation could be all of those things. **Always visualize.**
 

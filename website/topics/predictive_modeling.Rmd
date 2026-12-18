@@ -197,7 +197,7 @@ To go back to actual life expectancy, exponentiate:
 head(exp(preds))
 ```
 
-Row 1 was Afghanistan in 1982. The model predicts about 50.6, but the actual `lifeExp` in 1982 in Afghanistan was lower — there was a war. That kind of explains the under-prediction: the model says "this country has GDP per capita $X$, so I predict $Y$ life expectancy", but during war, GDP per capita can actually be higher (because the economy is busy producing weapons and soldier salaries) while life expectancy goes down. So the model misses the cause.
+Row 1 was Afghanistan in 1982. The model predicts about 50.6, but the actual `lifeExp` in 1982 in Afghanistan was lower — there was a war. That kind of explains the over-prediction: the model says "this country has GDP per capita $X$, so I predict $Y$ life expectancy", but during war, GDP per capita can actually be higher (because the economy is busy producing weapons and soldier salaries) while life expectancy goes down. So the model misses the cause.
 
 ### Prediction for a new observation
 
@@ -234,4 +234,4 @@ sse(model2, gapminder)
 
 `model2` has the smaller sum of squared errors. The more data you put in, the better the predictions get — so a smaller SSE.
 
-You could read it off the coefficients: the year coefficient looks tiny, but years are 1950–2007 so the term `coef * year` is actually a meaningful number. For a country with $10000 in 1950 vs in 1990 the difference in predicted `log(lifeExp)` is non-trivial. On average, a country with the same GDP per capita gained about 2 years of life expectancy between 1950 and 1990 (in the model).
+You could read it off the coefficients: the year coefficient looks tiny, but years are 1950–2007 so the term `coef * year` is actually a meaningful number. For a country with $10000 in 1950 vs in 1990 the difference in predicted `log(lifeExp)` is non-trivial. At that GDP per capita, the predicted life expectancy goes from about 60 in 1950 to about 69 in 1990: a gain of about 9 years (in the model).

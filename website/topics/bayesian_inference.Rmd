@@ -134,7 +134,7 @@ abline(v = thetas[which.max(post)], col = "red", lty = 2)
 
 The blue dashed line is the MLE (sample mean). The red dashed line is the MAP — and you'll see it is pulled toward 0.5 by the prior.
 
-What we get is: the posterior is maximized around 50% (because the prior pulls it that way), and then it "kind of gets broken" on the sides where the likelihood disagrees more strongly. The mean of `y` is around 0.41 and the MAP is pulled a little toward 0.50 — exactly because of the prior we chose.
+What we get is: the mean of `y` (the MLE) is 0.38, and the posterior is maximized at about 0.40. The MAP is pulled a little toward 0.50 — exactly because of the prior we chose.
 
 ## Bayesian inference for the difference of means (finches)
 

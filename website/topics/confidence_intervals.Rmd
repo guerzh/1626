@@ -56,11 +56,11 @@ summary(fit)
 
 The summary table has a column called `Std. Error`. The 95% CI for each coefficient is approximately:
 
-$$\text{Estimate} \pm 2.5 \cdot \text{SE}.$$
+$$\text{Estimate} \pm 2 \cdot \text{SE}.$$
 
-(More precisely, $\pm 1.96 \cdot \text{SE}$; using 2.5 is the version you can keep in your head.)
+(More precisely, $\pm 1.96 \cdot \text{SE}$; using 2 is the version you can keep in your head.)
 
-For the intercept, that's $0.78 \pm 2.5 \cdot 0.23$. The interpretation: if we compute the CI for 100 different samples, in 95 of them the true value of the intercept will be in the constructed CI.
+For the intercept, that's $1.28 \pm 2 \cdot 0.23$. The interpretation: if we compute the CI for 100 different samples, in 95 of them the true value of the intercept will be in the constructed CI.
 
 Loosely, you say "what's the intercept? Well, something like this."
 
@@ -78,8 +78,8 @@ You'll notice the intercept's p-value is extremely small. The asterisks `***` in
 
 The interesting coefficients are the predictors. From the Titanic fit:
 
-- **`Sexmale` coefficient** is about $-0.55$ with SE $0.07$. Plus or minus $2.5 \cdot 0.07 \approx 0.175$ — that's $[-0.72, -0.38]$. Zero is **not** in this interval, so the p-value is small. That corresponds to "according to the model, sex actually matters."
-- **`Age` coefficient** is about $-0.00009$ with SE around $0.005$. The 95% CI covers zero, so the p-value is larger than 5%. According to the model, you don't even know whether age has a positive or negative effect on probability of survival — basically you have no evidence about it from this data.
+- **`Sexmale` coefficient** is about $-2.47$ with SE $0.19$. Plus or minus $2 \cdot 0.19 \approx 0.37$ — that's about $[-2.84, -2.10]$. Zero is **not** in this interval, so the p-value is small. That corresponds to "according to the model, sex actually matters."
+- **`Age` coefficient** is about $-0.005$ with SE around $0.006$. The 95% CI covers zero, so the p-value is larger than 5%. According to the model, you don't even know whether age has a positive or negative effect on probability of survival — basically you have no evidence about it from this data.
 
 That is the standard "is sex significant? Yes. Is age significant? No, on this data with this model."
 

@@ -611,7 +611,7 @@ top_country("Asia", 1970, 1980)
 ## 142 Levels: Afghanistan Albania Algeria Angola Argentina Australia ... Zimbabwe
 ```
 
-Note the `>=` and `<=`: gapminder samples years every five years (1952, 1957, …, 2007), so strict inequalities `year > 1970` and `year < 1980` would catch *no* rows at all (nothing in the data is strictly between 1970 and 1980). It's a common gotcha with this dataset.
+Note the `>=` and `<=`: gapminder samples years every five years (1952, 1957, …, 2007), so between 1970 and 1980 we only get 1972 and 1977. Here strict inequalities would give the same rows, but if the endpoints are themselves in the data it matters: `year > 1972` and `year < 1982` gives only 1977, while `>=` and `<=` gives 1972, 1977, and 1982. It's a common gotcha with this dataset.
 
 ### World population in a given year
 

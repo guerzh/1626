@@ -138,13 +138,13 @@
 <p>Each of these is a reasonable-sounding definition. They are <strong>different quantities.</strong></p>
 <ol type="1">
 <li><strong>Demographic parity.</strong> The prediction rate is equal across groups: <span class="math inline">\(P(C = 1 \mid D = 0) = P(C = 1 \mid D = 1)\)</span>. The same fraction of each group is flagged.</li>
-<li><strong>False-positive parity</strong> (a.k.a. <em>equal opportunity</em>). Among people who did <em>not</em> reoffend, the flag rate is equal across groups: <span class="math inline">\(P(C = 1 \mid Y = 0, D = 0) = P(C = 1 \mid Y = 0, D = 1)\)</span>. “Of the people who didn’t do it, how often are we wrong about them?” — the criterion the ProPublica story turned on.</li>
+<li><strong>False-positive parity</strong> (a.k.a. <em>predictive equality</em>; the version with true-positive rates is called <em>equal opportunity</em>). Among people who did <em>not</em> reoffend, the flag rate is equal across groups: <span class="math inline">\(P(C = 1 \mid Y = 0, D = 0) = P(C = 1 \mid Y = 0, D = 1)\)</span>. “Of the people who didn’t do it, how often are we wrong about them?” — the criterion the ProPublica story turned on.</li>
 <li><strong>Accuracy parity.</strong> The classifier is equally accurate in each group: <span class="math inline">\(P(C = Y \mid D = 0) = P(C = Y \mid D = 1)\)</span>.</li>
 <li><strong>Calibration.</strong> A score means the same thing regardless of group: among everyone assigned score <span class="math inline">\(s\)</span>, the chance of <span class="math inline">\(Y = 1\)</span> is the same across groups. “A 7 out of 10 is a 7 out of 10, whoever you are.” (This is the sense in which COMPAS <em>was</em> fair.)</li>
 <li><strong>Anti-classification.</strong> Don’t use the protected attribute (or its proxies) as an input at all. This is also a <em>legal</em> concept: two people identical except for a protected characteristic should get the same output.</li>
 </ol>
 <h2 id="the-impossibility-result">The impossibility result</h2>
-<p><strong>You generally cannot satisfy more than one of these at once — unless the base rates are equal across groups.</strong> If the groups genuinely reoffend at different rates, calibration, false-positive parity, and accuracy parity mathematically <em>cannot</em> all hold.</p>
+<p><strong>You generally cannot satisfy all of these at once — unless the base rates are equal across groups.</strong> Some pairs can hold together, but not every combination can. The classic result: if the groups genuinely reoffend at different rates and the predictions aren’t perfect, then equal PPV (a flag is equally trustworthy in each group, which is closely related to calibration), equal false-positive rates, and equal false-negative rates mathematically <em>cannot</em> all hold.</p>
 <p>Here’s the intuition, made concrete. Suppose a risk tool sorts people <em>perfectly</em> into “low risk” (actually reoffend 10% of the time) and “high risk” (80%), and we flag every high-risk person. It can’t see the future for an individual — it only knows their risk bucket. Now give two groups <strong>different base rates</strong>: group A is 60% high-risk, group B is 50%.</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true"></a>metrics &lt;-<span class="st"> </span><span class="cf">function</span>(frac_high, <span class="dt">p_lo =</span> <span class="fl">0.10</span>, <span class="dt">p_hi =</span> <span class="fl">0.80</span>) {</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true"></a>  frac_low &lt;-<span class="st"> </span><span class="dv">1</span> <span class="op">-</span><span class="st"> </span>frac_high</span>
@@ -192,7 +192,7 @@
 <h2 id="what-to-actually-do">What to actually do</h2>
 <p>There’s no criterion that’s simply “correct.” Practical advice:</p>
 <ul>
-<li><strong>Measure several criteria</strong> and report them. You know in advance at most one can hold exactly — the useful information is <em>which</em>, and by how much.</li>
+<li><strong>Measure several criteria</strong> and report them. You know in advance that they can’t all hold exactly — the useful information is <em>which</em> fail, and by how much.</li>
 <li>Every criterion is attackable (its incompatibility with the others is an argument against any single one), and all of them are only as good as the labels and inputs, which may be biased.</li>
 <li><strong>Model cards</strong> (Mitchell et al.) are the emerging standard: a short document accompanying a model that states its intended use, and reports performance and the fairness metrics above, broken down by group.</li>
 </ul>

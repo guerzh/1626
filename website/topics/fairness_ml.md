@@ -47,7 +47,8 @@ quantities.**
 1. **Demographic parity.** The prediction rate is equal across groups:
    $P(C = 1 \mid D = 0) = P(C = 1 \mid D = 1)$. The same fraction of each group is
    flagged.
-2. **False-positive parity** (a.k.a. *equal opportunity*). Among people who did
+2. **False-positive parity** (a.k.a. *predictive equality*; the version with
+   true-positive rates is called *equal opportunity*). Among people who did
    *not* reoffend, the flag rate is equal across groups:
    $P(C = 1 \mid Y = 0, D = 0) = P(C = 1 \mid Y = 0, D = 1)$. "Of the people who
    didn't do it, how often are we wrong about them?" — the criterion the ProPublica
@@ -64,10 +65,12 @@ quantities.**
 
 ## The impossibility result
 
-**You generally cannot satisfy more than one of these at once — unless the base
-rates are equal across groups.** If the groups genuinely reoffend at different
-rates, calibration, false-positive parity, and accuracy parity mathematically
-*cannot* all hold.
+**You generally cannot satisfy all of these at once — unless the base rates are
+equal across groups.** Some pairs can hold together, but not every combination can.
+The classic result: if the groups genuinely reoffend at different rates and the
+predictions aren't perfect, then equal PPV (a flag is equally trustworthy in each
+group, which is closely related to calibration), equal false-positive rates, and
+equal false-negative rates mathematically *cannot* all hold.
 
 Here's the intuition, made concrete. Suppose a risk tool sorts people *perfectly*
 into "low risk" (actually reoffend 10% of the time) and "high risk" (80%), and we
@@ -196,8 +199,8 @@ is, in this view, a compelling *ideal* that's rarely implementable in practice.
 
 There's no criterion that's simply "correct." Practical advice:
 
-- **Measure several criteria** and report them. You know in advance at most one
-  can hold exactly — the useful information is *which*, and by how much.
+- **Measure several criteria** and report them. You know in advance that they
+  can't all hold exactly — the useful information is *which* fail, and by how much.
 - Every criterion is attackable (its incompatibility with the others is an argument
   against any single one), and all of them are only as good as the labels and
   inputs, which may be biased.

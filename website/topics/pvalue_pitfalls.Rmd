@@ -15,7 +15,7 @@ Is the 5% threshold arbitrary? **Yes.** It is a historical thing, decided by Ron
 
 The interpretation is: if the null hypothesis is true, you would reject it 5% of the time. In a way, 5% is the acceptable rate of *incorrectly* rejecting the hypothesis.
 
-5% might sound like a lot. In different fields the standards are different. Famously in particle physics — where they try to detect new particles by computing a p-value — the standards are around $10^{-10}$, not $0.05$. Because if you accidentally announce a new particle one time in 20, that's too often.
+5% might sound like a lot. In different fields the standards are different. Famously in particle physics — where they try to detect new particles by computing a p-value — the standard is "5 sigma", which is a p-value of about $3 \times 10^{-7}$, not $0.05$. Because if you accidentally announce a new particle one time in 20, that's too often.
 
 On the other hand, in social science the sample sizes are usually small. Even if the effect is real, getting a small p-value is hard. So with very strict standards you cannot conclude anything about social science. Most people also think that more than half of social-science findings are not correct, which is partly an artifact of the 5% threshold: if 20 research groups test different social-science hypotheses, even if all the hypotheses are not correct, on average 1 in 20 of those groups would find something every time. They run more than one experiment a year — so all your hypotheses could be wrong and you still publish papers.
 

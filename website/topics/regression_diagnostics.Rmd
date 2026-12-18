@@ -101,9 +101,9 @@ worst <- order(abs(residuals(model)), decreasing = TRUE)[1:5]
 gap_1982[worst, ]
 ```
 
-Doing this on `gap_1982`, the most extreme outliers tend to be resource-export economies (Sierra Leone, Angola, Gabon — diamonds, oil, etc.).
+Doing this on `gap_1982`, the two most extreme outliers are resource-export economies (Angola and Sierra Leone — oil, diamonds), where life expectancy is much lower than the model predicts. The next three (China, Myanmar, Sri Lanka) go the other way: life expectancy is higher than you would predict from GDP per capita.
 
-The issue: if you are a resource-intensive economy, your GDP per capita might be kind of high, but this is all resource exports — so this GDP per capita doesn't really influence life expectancy the way you would expect. There are several extremely rich countries today that are mostly rich because of resource exports; their life expectancy is good, but not in proportion to how rich they are.
+The issue with the first two: if you are a resource-intensive economy, your GDP per capita might be kind of high, but this is all resource exports — so this GDP per capita doesn't really influence life expectancy the way you would expect. There are several extremely rich countries today that are mostly rich because of resource exports; their life expectancy is good, but not in proportion to how rich they are.
 
 ### Should you throw out the outliers?
 
@@ -124,7 +124,7 @@ summary(model2)
 
 For the continents, the table shows one row per continent (with one dropped as the baseline). Each row gets a coefficient with its own p-value.
 
-For example, the Asia coefficient is around $+0.07$ with an SE around $0.03$ — about $2.5 \cdot 0.03 \approx 0.075$ — so the 95% CI is roughly $[0, 0.15]$. Plus a small p-value. The interpretation: "when you're estimating the life expectancy for a country in Asia, you add about 0.07 (on log scale) — that is definitely not zero." So the prediction for Asia is definitely different from the prediction for the baseline (Africa).
+For example, the Asia coefficient is around $+0.12$ with an SE around $0.02$ — about $2 \cdot 0.02 = 0.04$ — so the 95% CI is roughly $[0.07, 0.16]$. Plus a small p-value. The interpretation: "when you're estimating the life expectancy for a country in Asia, you add about 0.12 (on log scale) — that is definitely not zero." So the prediction for Asia is definitely different from the prediction for the baseline (Africa).
 
 ## The multiple-comparisons problem in regression
 

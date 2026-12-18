@@ -74,10 +74,10 @@ Con: ignores the real fact that radon levels do vary across counties.
 Estimate each county independently — fit a separate mean per county:
 
 ```{r}
-fit_no_pool <- lm(log.radon ~ county, data = mn)
+fit_no_pool <- lm(log.radon ~ county - 1, data = mn)
 ```
 
-`lm(y ~ county)` with a categorical predictor is exactly "fit a different intercept for each county and don't share anything across counties."
+`lm(y ~ county - 1)` with a categorical predictor is exactly "fit a different intercept for each county and don't share anything across counties." (The `- 1` drops the overall intercept, so each coefficient is that county's own mean. Without it, the coefficients would be *differences* from the first county, Aitkin.)
 
 Let's pull out the per-county estimates and their standard errors:
 
@@ -87,8 +87,7 @@ coefs <- as.data.frame(s$coefficients)
 coefs$county <- sub("^county", "", rownames(coefs))
 
 subset_for_plot <- coefs %>%
-  filter(county != "(Intercept)") %>%
-  slice(c(2, 10, 22, 30, 36, 40, 50, 55, 60, 65))
+  slice(c(3, 11, 23, 31, 37, 41, 51, 56, 61, 66))
 
 ggplot(subset_for_plot, aes(x = reorder(county, Estimate), y = Estimate)) +
   geom_point() +

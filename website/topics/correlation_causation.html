@@ -149,8 +149,8 @@
 <p>There might be a causal chain, but it is very indirect. For example: GDP per capita correlates with being a member of the World Health Organization (which costs a country some dues), and being a WHO member gives access to programs that improve health. The causal effect of GDP on life expectancy is real but routed through a long path; you wouldn’t read it off the slope of the line.</p>
 <h3 id="coincidence">4. Coincidence</h3>
 <p>Sometimes correlation is just a coincidence. The classic meme example:</p>
-<pre><code>Pirates vs Global average temperature: positively related.</code></pre>
-<p>The number of pirates has decreased over the centuries; global temperatures have increased. Plot one against the other and you get a positive correlation. Arguably a coincidence.</p>
+<pre><code>Pirates vs Global average temperature: negatively related.</code></pre>
+<p>The number of pirates has decreased over the centuries; global temperatures have increased. Plot one against the other and you get a strong negative correlation: fewer pirates, higher temperatures. Arguably a coincidence.</p>
 <p>Or it might be a <strong>Type I error</strong>: with a 5% threshold, you reject inappropriately 5% of the time. If you tested 20 random pairs of variables, on average you’d find one “correlation” that is just luck.</p>
 <h2 id="r²-and-correlation">R² and correlation</h2>
 <p>Informally we said “correlation does not imply causation.” Technically we have not defined correlation yet, except to say it is “kind of like a line that goes through the data.” Here is one way to define correlation.</p>
@@ -210,8 +210,8 @@
 <ul>
 <li><strong>Set 1.</strong> A genuine linear-ish trend with noise. You actually want to run a linear regression.</li>
 <li><strong>Set 2.</strong> A clear upward trend, but it is a parabola, not a line. You measured the parabola on a part where it looks linear.</li>
-<li><strong>Set 3.</strong> A weak upward trend that is mostly driven by one outlier. R² is way overestimated by the outlier.</li>
-<li><strong>Set 4.</strong> <span class="math inline">\(y\)</span> is essentially constant, except for one outlier with a different <span class="math inline">\(x\)</span>. There is no actual linear relationship at all.</li>
+<li><strong>Set 3.</strong> An almost perfect line, except for one outlier. The outlier drags <span class="math inline">\(r\)</span> <em>down</em>, from about 1.00 to 0.82, and tilts the fitted line away from the rest of the points.</li>
+<li><strong>Set 4.</strong> <span class="math inline">\(x\)</span> is constant, except for one outlier with a different <span class="math inline">\(x\)</span>. The slope of the line is determined entirely by that one point; the rest of the data says nothing about a linear relationship.</li>
 </ul>
 <p>A large correlation could be all of those things. <strong>Always visualize.</strong></p>
 <p>A small correlation also doesn’t really tell you much by itself: there could be a strong non-linear relationship that the linear <span class="math inline">\(r\)</span> doesn’t capture.</p>

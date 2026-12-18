@@ -200,7 +200,7 @@
 <p><span class="math display">\[\sigma\big(\text{intercept} + a_{\text{sex}=\text{male}}\cdot I_{\text{male}} + a_{\text{age}}\cdot \text{Age} + a_{\text{Pclass}}\cdot \text{Pclass}\big).\]</span></p>
 <p>So you subtract about 2.5 if the person is male (and don’t do anything if female); the age coefficient is about <span class="math inline">\(-0.04\)</span>; the class coefficient is about <span class="math inline">\(-1.3\)</span>.</p>
 <p>A thing people say about the Titanic — as in the movie — is that being male lowered your probability of survival. The hypothesis in general was that men let the women survive (“women and children first”). It seems to have been the case on the Titanic. If you look at the larger dataset of shipwrecks at the time, it apparently was <em>not</em> the case — it was about 50/50. But the Titanic itself does fit the headline.</p>
-<p>You can see that in the formula: subtract 2.5 if you are male. Similarly, third class is bad — subtract <span class="math inline">\(1.3 \times 3 \approx 4\)</span>. Age does not seem to matter much.</p>
+<p>You can see that in the formula: subtract 2.5 if you are male. Similarly, third class is bad — subtract <span class="math inline">\(1.3 \times 3 \approx 4\)</span>. Age matters too: <span class="math inline">\(-0.04\)</span> per year looks tiny, but being 35 years older subtracts about 1.3, the same as going one class down.</p>
 <h3 id="family-binomial"><code>family = binomial</code></h3>
 <p>This tells <code>glm</code> that we are doing logistic regression. Technically it specifies a particular cost function. You don’t have to remember the term “binomial”.</p>
 <h2 id="logistic-regression-cost-function">Logistic regression cost function</h2>
@@ -263,7 +263,7 @@
 <p>One way: threshold the probability at 0.5.</p>
 <div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true"></a>train<span class="op">$</span>predicted_prob &lt;-<span class="st"> </span><span class="kw">predict</span>(fit, <span class="dt">newdata =</span> train, <span class="dt">type =</span> <span class="st">&quot;response&quot;</span>)</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true"></a>train<span class="op">$</span>prediction &lt;-<span class="st"> </span>train<span class="op">$</span>predicted_prob <span class="op">&gt;</span><span class="st"> </span><span class="fl">0.5</span></span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true"></a><span class="kw">head</span>(train <span class="op">|</span><span class="er">&gt;</span><span class="st"> </span><span class="kw">select</span>(Survived, Age, Sex, Pclass, predicted_prob, prediction))</span></code></pre></div>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true"></a><span class="kw">head</span>(train <span class="op">%&gt;%</span><span class="st"> </span><span class="kw">select</span>(Survived, Age, Sex, Pclass, predicted_prob, prediction))</span></code></pre></div>
 <pre><code>##   Survived Age    Sex Pclass predicted_prob prediction
 ## 1        0  22   male      3     0.10487462      FALSE
 ## 2        1  38 female      1     0.91405306       TRUE
@@ -288,18 +288,21 @@
 <li><strong>False negative rate</strong>: out of all the times the correct answer was “yes”, how many times did the model say “no”? Formally: <span class="math inline">\(\text{FN} / (\text{actual P})\)</span>.</li>
 </ul>
 <p>Compute these manually:</p>
-<div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true"></a><span class="co"># Predict positive = predicted survived, actual positive = actually survived</span></span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true"></a>predicted_positive &lt;-<span class="st"> </span>train<span class="op">$</span>prediction <span class="op">==</span><span class="st"> </span><span class="ot">TRUE</span></span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true"></a>actual_positive &lt;-<span class="st"> </span>train<span class="op">$</span>Survived <span class="op">==</span><span class="st"> </span><span class="dv">1</span></span>
-<span id="cb20-4"><a href="#cb20-4" aria-hidden="true"></a>predicted_positive_actual_negative &lt;-<span class="st"> </span>predicted_positive <span class="op">&amp;</span><span class="st"> </span><span class="op">!</span>actual_positive</span>
-<span id="cb20-5"><a href="#cb20-5" aria-hidden="true"></a>predicted_negative_actual_positive &lt;-<span class="st"> </span><span class="op">!</span>predicted_positive <span class="op">&amp;</span><span class="st"> </span>actual_positive</span>
-<span id="cb20-6"><a href="#cb20-6" aria-hidden="true"></a></span>
-<span id="cb20-7"><a href="#cb20-7" aria-hidden="true"></a><span class="co"># False positive rate: out of actual negatives, how many we said positive</span></span>
-<span id="cb20-8"><a href="#cb20-8" aria-hidden="true"></a><span class="kw">sum</span>(predicted_positive_actual_negative, <span class="dt">na.rm =</span> <span class="ot">TRUE</span>) <span class="op">/</span><span class="st"> </span><span class="kw">sum</span>(<span class="op">!</span>actual_positive, <span class="dt">na.rm =</span> <span class="ot">TRUE</span>)</span></code></pre></div>
-<pre><code>## [1] 0.1238616</code></pre>
+<div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true"></a><span class="co"># Passengers with a missing Age have no prediction, so leave them out:</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true"></a>with_pred &lt;-<span class="st"> </span>train <span class="op">%&gt;%</span><span class="st"> </span><span class="kw">filter</span>(<span class="op">!</span><span class="kw">is.na</span>(prediction))</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true"></a></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true"></a><span class="co"># Predict positive = predicted survived, actual positive = actually survived</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true"></a>predicted_positive &lt;-<span class="st"> </span>with_pred<span class="op">$</span>prediction <span class="op">==</span><span class="st"> </span><span class="ot">TRUE</span></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true"></a>actual_positive &lt;-<span class="st"> </span>with_pred<span class="op">$</span>Survived <span class="op">==</span><span class="st"> </span><span class="dv">1</span></span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true"></a>predicted_positive_actual_negative &lt;-<span class="st"> </span>predicted_positive <span class="op">&amp;</span><span class="st"> </span><span class="op">!</span>actual_positive</span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true"></a>predicted_negative_actual_positive &lt;-<span class="st"> </span><span class="op">!</span>predicted_positive <span class="op">&amp;</span><span class="st"> </span>actual_positive</span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true"></a></span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true"></a><span class="co"># False positive rate: out of actual negatives, how many we said positive</span></span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true"></a><span class="kw">sum</span>(predicted_positive_actual_negative) <span class="op">/</span><span class="st"> </span><span class="kw">sum</span>(<span class="op">!</span>actual_positive)</span></code></pre></div>
+<pre><code>## [1] 0.1603774</code></pre>
 <div class="sourceCode" id="cb22"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true"></a><span class="co"># False negative rate: out of actual positives, how many we said negative</span></span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true"></a><span class="kw">sum</span>(predicted_negative_actual_positive, <span class="dt">na.rm =</span> <span class="ot">TRUE</span>) <span class="op">/</span><span class="st"> </span><span class="kw">sum</span>(actual_positive, <span class="dt">na.rm =</span> <span class="ot">TRUE</span>)</span></code></pre></div>
-<pre><code>## [1] 0.2426901</code></pre>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true"></a><span class="kw">sum</span>(predicted_negative_actual_positive) <span class="op">/</span><span class="st"> </span><span class="kw">sum</span>(actual_positive)</span></code></pre></div>
+<pre><code>## [1] 0.2862069</code></pre>
 <h3 id="why-each-matters">Why each matters</h3>
 <p>Imagine you are selling insurance for people going on a cruise. A false positive is incorrectly predicting that they survived. As an insurer, that’s bad — you would have to pay out. So you care about <strong>false positives</strong>.</p>
 <p>In a hospital, predicting whether a patient is about to deteriorate: if the model says “this patient is fine” when actually they are about to die, that is a <strong>false negative</strong>, and it is the worst kind of error. So you optimize the model with a very low false negative rate, which means a high false positive rate, which means alerts going off all the time, which means doctors and nurses learn to ignore the alerts. (That is the standard situation.) The trade-off is hard.</p>
